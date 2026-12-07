@@ -1,0 +1,44 @@
+<module name="">
+    <bean name="StatScaling" valueType="1" sep="," comment="武器属性补正（力/敏/智/信）">
+        <var name="strength" type="ScalingGrade"/>
+        <var name="dexterity" type="ScalingGrade"/>
+        <var name="intelligence" type="ScalingGrade"/>
+        <var name="faith" type="ScalingGrade"/>
+    </bean>
+
+    <bean name="CharmEffect" sep="," comment="护符被动效果多态基类">
+        <bean name="StatModifierEffect" alias="属性加成">
+            <var name="stat" type="StatType"/>
+            <var name="flatBonus" type="float"/>
+            <var name="percentBonus" type="float"/>
+        </bean>
+        <bean name="OnParryHealEffect" alias="弹反回血回精">
+            <var name="healHp" type="int"/>
+            <var name="restoreStamina" type="float"/>
+        </bean>
+        <bean name="ModifyRollEffect" alias="强化翻滚">
+            <var name="staminaCostMultiplier" type="float"/>
+            <var name="extraInvulnerableTime" type="float"/>
+        </bean>
+    </bean>
+
+    <bean name="UnlockCondition" sep="," comment="探索/篝火/机关解锁条件多态基类">
+        <bean name="AlwaysUnlocked" alias="无条件"/>
+        <bean name="RequireAbility" alias="需要能力">
+            <var name="ability" type="AbilityType"/>
+        </bean>
+        <bean name="RequireKeyItem" alias="需要钥匙">
+            <var name="itemId" type="int#ref=item.TbItem"/>
+        </bean>
+        <bean name="RequireDefeatedEnemy" alias="需要击败敌人">
+            <var name="enemyId" type="int#ref=enemy.TbEnemy"/>
+        </bean>
+    </bean>
+
+    <bean name="LootEntry" sep="," comment="掉落条目">
+        <var name="itemId" type="int#ref=item.TbItem"/>
+        <var name="minCount" type="int"/>
+        <var name="maxCount" type="int"/>
+        <var name="dropChance" type="float"/>
+    </bean>
+</module>

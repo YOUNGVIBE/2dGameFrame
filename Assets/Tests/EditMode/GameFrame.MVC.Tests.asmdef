@@ -1,0 +1,27 @@
+{
+    "name": "GameFrame.MVC.Tests",
+    "rootNamespace": "GameFrame.MVC.Tests",
+    "references": [
+        "GameFrame.MVC",
+        "GameFrame.Config",
+        "Luban.Runtime",
+        "GameFrame.Demo",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

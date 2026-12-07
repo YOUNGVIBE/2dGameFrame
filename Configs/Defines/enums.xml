@@ -1,0 +1,44 @@
+<module name="">
+    <enum name="DamageType" comment="伤害属性类型">
+        <var name="Physical" alias="物理" value="1"/>
+        <var name="Fire" alias="火焰" value="2"/>
+        <var name="Lightning" alias="雷电" value="3"/>
+        <var name="Frost" alias="冻伤" value="4"/>
+        <var name="Void" alias="虚空" value="5"/>
+    </enum>
+
+    <enum name="ItemCategory" comment="道具大类">
+        <var name="Consumable" alias="消耗品" value="1"/>
+        <var name="Weapon" alias="武器" value="2"/>
+        <var name="Charm" alias="护符" value="3"/>
+        <var name="KeyItem" alias="关键道具" value="4"/>
+        <var name="Material" alias="强化素材" value="5"/>
+    </enum>
+
+    <enum name="ScalingGrade" comment="类魂属性补正等级">
+        <var name="None" alias="无" value="0"/>
+        <var name="E" value="1"/>
+        <var name="D" value="2"/>
+        <var name="C" value="3"/>
+        <var name="B" value="4"/>
+        <var name="A" value="5"/>
+        <var name="S" value="6"/>
+    </enum>
+
+    <enum name="AbilityType" comment="银河城核心探索/移动能力">
+        <var name="Dash" alias="冲刺" value="1"/>
+        <var name="DoubleJump" alias="二段跳" value="2"/>
+        <var name="WallSlide" alias="蹬墙跳" value="3"/>
+        <var name="Parry" alias="弹反" value="4"/>
+        <var name="GrappleHook" alias="钩锁" value="5"/>
+    </enum>
+
+    <enum name="StatType" comment="角色基础战斗属性">
+        <var name="MaxHp" alias="最大生命" value="1"/>
+        <var name="MaxStamina" alias="最大精力" value="2"/>
+        <var name="AttackPower" alias="攻击力" value="3"/>
+        <var name="Poise" alias="韧性" value="4"/>
+        <var name="MoveSpeed" alias="移动速度" value="5"/>
+        <var name="SoulGainRate" alias="魂获取倍率" value="6"/>
+    </enum>
+</module>

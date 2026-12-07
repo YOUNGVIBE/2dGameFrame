@@ -1,0 +1,17 @@
+{
+    "name": "GameFrame.Demo",
+    "rootNamespace": "GameFrame.Demo",
+    "references": [
+        "GameFrame.MVC",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

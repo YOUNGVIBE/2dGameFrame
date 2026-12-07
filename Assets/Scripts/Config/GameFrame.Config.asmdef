@@ -1,0 +1,17 @@
+{
+    "name": "GameFrame.Config",
+    "rootNamespace": "GameFrame.Config",
+    "references": [
+        "Luban.Runtime",
+        "GameFrame.MVC"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

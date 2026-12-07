@@ -1,0 +1,89 @@
+<module name="">
+    <module name="core">
+        <bean name="GlobalConfig" comment="全局平衡常量配置">
+            <var name="rollStaminaCost" type="float" comment="翻滚精力消耗"/>
+            <var name="rollInvulnerableSeconds" type="float" comment="翻滚无敌帧时长(秒)"/>
+            <var name="parryWindowSeconds" type="float" comment="弹反判定窗口(秒)"/>
+            <var name="staminaRegenDelay" type="float" comment="精力耗尽/消耗后的恢复延迟(秒)"/>
+            <var name="staminaRegenPerSec" type="float" comment="精力每秒恢复量"/>
+            <var name="defaultFlaskCharges" type="int" comment="初始原素瓶次数"/>
+            <var name="defaultFlaskHeal" type="int" comment="初始原素瓶单次回复量"/>
+            <var name="defaultCharmNotches" type="int" comment="初始护符槽位"/>
+        </bean>
+        <table name="TbGlobalConfig" value="GlobalConfig" mode="one" input="Core/global_config.xlsx"/>
+    </module>
+
+    <module name="item">
+        <bean name="ItemConfig" comment="道具总表配置">
+            <var name="id" type="int" comment="道具ID"/>
+            <var name="name" type="string" comment="名称"/>
+            <var name="category" type="ItemCategory" comment="分类"/>
+            <var name="maxStack" type="int" comment="最大堆叠数"/>
+            <var name="iconPath" type="string" comment="图标路径"/>
+            <var name="description" type="string" comment="描述文案"/>
+        </bean>
+        <table name="TbItem" value="ItemConfig" input="Equipment/item.xlsx"/>
+    </module>
+
+    <module name="combat">
+        <bean name="AttackActionConfig" comment="攻击招式参数配置">
+            <var name="id" type="int" comment="招式ID"/>
+            <var name="name" type="string" comment="招式名称"/>
+            <var name="damageMultiplier" type="float" comment="伤害倍率"/>
+            <var name="poiseDamage" type="float" comment="削韧/架势伤害"/>
+            <var name="staminaCost" type="float" comment="精力消耗"/>
+            <var name="hyperArmorLevel" type="int" comment="霸体等级"/>
+            <var name="hitStopSeconds" type="float" comment="命中顿帧时长(秒)"/>
+            <var name="knockback" type="vector2" comment="击退向量"/>
+        </bean>
+        <table name="TbAttackAction" value="AttackActionConfig" input="Combat/attack_action.xlsx"/>
+    </module>
+
+    <module name="equipment">
+        <bean name="WeaponConfig" comment="武器配置">
+            <var name="id" type="int#ref=item.TbItem" comment="关联道具ID"/>
+            <var name="baseDamage" type="int" comment="基础攻击力"/>
+            <var name="poiseDamage" type="float" comment="基础削韧"/>
+            <var name="damageType" type="DamageType" comment="伤害属性"/>
+            <var name="staminaCostLight" type="float" comment="轻攻击精力消耗"/>
+            <var name="staminaCostHeavy" type="float" comment="重攻击精力消耗"/>
+            <var name="scaling" type="StatScaling" comment="力/敏/智/信补正"/>
+            <var name="attackActionIds" type="(list#sep=;),int#ref=combat.TbAttackAction" comment="连段招式ID列表"/>
+        </bean>
+        <table name="TbWeapon" value="WeaponConfig" input="Equipment/weapon.xlsx"/>
+
+        <bean name="CharmConfig" comment="护符/法印配置">
+            <var name="id" type="int#ref=item.TbItem" comment="关联道具ID"/>
+            <var name="notchCost" type="int" comment="占用槽位数"/>
+            <var name="effects" type="(list#sep=|),CharmEffect" comment="多态效果列表"/>
+        </bean>
+        <table name="TbCharm" value="CharmConfig" input="Equipment/charm.xlsx"/>
+    </module>
+
+    <module name="enemy">
+        <bean name="EnemyConfig" comment="敌人与Boss配置">
+            <var name="id" type="int" comment="敌人ID"/>
+            <var name="name" type="string" comment="名称"/>
+            <var name="isBoss" type="bool" comment="是否为Boss"/>
+            <var name="maxHp" type="int" comment="最大生命"/>
+            <var name="maxPoise" type="float" comment="架势/韧性上限"/>
+            <var name="soulReward" type="int" comment="击败掉落魂量"/>
+            <var name="prefabPath" type="string" comment="预制体路径"/>
+            <var name="drops" type="(list#sep=|),LootEntry" comment="掉落列表"/>
+        </bean>
+        <table name="TbEnemy" value="EnemyConfig" input="Enemy/enemy.xlsx"/>
+    </module>
+
+    <module name="world">
+        <bean name="BonfireConfig" comment="篝火/赐福存档点配置">
+            <var name="id" type="int" comment="篝火ID"/>
+            <var name="name" type="string" comment="名称"/>
+            <var name="regionName" type="string" comment="所属区域"/>
+            <var name="sceneName" type="string" comment="Unity场景名"/>
+            <var name="spawnPosition" type="vector2" comment="重生坐标"/>
+            <var name="canFastTravel" type="bool" comment="是否支持传送"/>
+            <var name="unlockCondition" type="UnlockCondition" comment="解锁条件"/>
+        </bean>
+        <table name="TbBonfire" value="BonfireConfig" input="World/bonfire.xlsx"/>
+    </module>
+</module>
